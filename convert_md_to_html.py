@@ -210,6 +210,18 @@ document.addEventListener('DOMContentLoaded',()=>{
     const li=document.createElement('li');li.style.marginLeft=(+h.tagName[1]-1)*12+'px';
     const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.appendChild(a);toc.appendChild(li);
   });
+  /* ========= 新增：外部連結強制開新分頁並自動切換 ========= */
+  const links = document.querySelectorAll('.markdown-body a[href]');
+  links.forEach(link => {
+    const href = link.getAttribute('href');
+  if (!href || href.startsWith('#')) return;      // 保留內部錨點
+    link.setAttribute('target', '_blank');          // 雙保險
+    link.setAttribute('rel', 'noopener');
+    link.addEventListener('click', (e) => {
+        e.preventDefault();                           // 阻止預設行為
+        window.open(link.href, '_blank');             // 新分頁並立即聚焦
+    });
+  });
 });
 </script>"""
 
