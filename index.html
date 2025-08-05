@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const toc=document.getElementById('toc-list');
   document.querySelectorAll('.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6').forEach(h=>{
     if(!h.id)h.id=h.textContent.trim().toLowerCase().replace(/[^\w\u4e00-\u9fa5\s-]/g,'').replace(/\s+/g,'-');
-    const li=document.createElement('li');li.style.marginLeft=(+h.tagName[1]-1)*12+'px';
+    const li=document.createElement('li');li.style.marginLeft=(+h.tagName[1]-1)*24+'px';
     const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.appendChild(a);toc.appendChild(li);
   });
   /* ========= 新增：外部連結強制開新分頁並自動切換 ========= */
